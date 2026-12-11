@@ -63,8 +63,10 @@ test.describe('tab bar + back button', () => {
     await expect(page.locator('.grade-card')).toHaveCount(hits)
 
     // A fresh visit via the tab bar starts with an empty search.
-    await page.getByRole('link', { name: /Glossar/ }).click()
-    await page.getByRole('link', { name: /Gürtel/ }).click()
+    await page.locator('.tabbar').getByRole('link', { name: /Glossar/ }).click()
+    await expect(page.getByRole('heading', { name: /Glossar/ })).toBeVisible()
+    await page.locator('.tabbar').getByRole('link', { name: /Gürtel/ }).click()
+    await expect(page.locator('.grade-card')).toHaveCount(17)
     await expect(page.getByPlaceholder(/Suche/)).toHaveValue('')
   })
 })
