@@ -2,6 +2,7 @@ import { infoSections } from '../data/info'
 import type { Theme, ThemeMode } from '../useTheme'
 import type { AppUpdate } from '../useAppUpdate'
 import { useInstallPrompt, chromeIntentUrl } from '../useInstallPrompt'
+import { readViewport } from '../iosViewportFix'
 
 const MODES: { value: ThemeMode; label: string }[] = [
   { value: 'light', label: 'Hell' },
@@ -12,6 +13,21 @@ const MODES: { value: ThemeMode; label: string }[] = [
 function formatBuildDate(iso: string): string {
   const [y, m, d] = iso.split('-')
   return `${d}.${m}.${y}`
+}
+
+/** Layout numbers for remote support: screen issues only show on real devices. */
+function Diagnostics() {
+  const v = readViewport()
+  return (
+    <details className="diag">
+      <summary>Diagnose</summary>
+      <p>
+        {v.standalone ? 'installiert' : 'Browser'} · Bildschirm {window.screen.width}×
+        {window.screen.height} · Layout {window.innerWidth}×{v.layout} · Rand oben {v.insetTop} /
+        unten {v.insetBottom} · Korrektur {v.fix}
+      </p>
+    </details>
+  )
 }
 
 export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Theme }) {
@@ -108,6 +124,7 @@ export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Them
           {status === 'error' && (
             <p className="update-status">Prüfung nicht möglich.</p>
           )}
+          <Diagnostics />
         </div>
       </section>
 

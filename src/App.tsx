@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { NavLink, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { Belt } from './components/Belt'
 import { beltContrast } from './belt'
@@ -33,7 +33,7 @@ function AppBar() {
     return (
       <header
         className={`appbar belt-head${isLight ? ' belt-head--light' : ''}`}
-        style={{ background: detailGrade.beltColor, color: fg }}
+        style={{ '--bar-bg': detailGrade.beltColor, color: fg } as CSSProperties}
       >
         <button className="back" onClick={backToOverview} aria-label="Zur Gürtel-Übersicht">
           ‹

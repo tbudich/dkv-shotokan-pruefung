@@ -126,12 +126,12 @@ test('printing flows the whole grade instead of one clipped screen', async ({ pa
   await expect(page.locator('.gradenav')).toBeVisible()
   await page.emulateMedia({ media: 'print' })
   const layout = await page.evaluate(() => ({
-    appPosition: getComputedStyle(document.querySelector('.app')!).position,
+    barPosition: getComputedStyle(document.querySelector('.appbar')!).position,
     docHeight: document.documentElement.scrollHeight,
     viewport: innerHeight,
     tabbar: getComputedStyle(document.querySelector('.tabbar')!).display,
   }))
-  expect(layout.appPosition).toBe('static')
+  expect(layout.barPosition).toBe('static')
   expect(layout.tabbar).toBe('none')
   expect(layout.docHeight).toBeGreaterThan(layout.viewport * 2)
 })

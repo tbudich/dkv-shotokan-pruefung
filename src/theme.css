@@ -10,7 +10,8 @@
   --border: #dde1e6;
   --shadow: 0 1px 3px rgba(15, 17, 21, 0.08), 0 1px 2px rgba(15, 17, 21, 0.04);
 
-  --tab-h: 60px;
+  --tab-h: 48px;
+  --bar-h: 56px;
   --radius: 14px;
   --maxw: 900px;
 
@@ -37,14 +38,22 @@
 }
 
 html,
-body {
+body,
+#root {
   margin: 0;
   padding: 0;
-  /* The document itself never scrolls — only .scroller does (see App shell).
-     A scrolling body lets iOS WebKit drag fixed/sticky bars along during
-     rubber-band overscroll and toolbar resizes. */
+  /* The document is exactly one screen tall and never scrolls — only .scroller
+     does (see App shell). A scrolling body lets iOS WebKit drag the bars along
+     during rubber-band overscroll and toolbar resizes. */
   height: 100%;
-  overflow: hidden;
+}
+
+/* Installed iOS web apps (translucent status bar) can report a layout height
+   that is short by the status-bar inset, leaving a dead strip under the tab
+   bar. src/iosViewportFix.ts measures that shortfall and stores it here, so
+   the document grows back to the full screen. 0px everywhere else. */
+html {
+  height: calc(100% + var(--ios-height-fix, 0px));
 }
 
 body {
@@ -68,14 +77,18 @@ button {
 }
 
 /* ---------- App shell ----------
-   Fixed full-screen column: app bar · scroller · tab bar. Both bars are plain
-   flex items outside the scroll container, so they can never scroll away. */
+   Full-screen column: app bar · scroller · tab bar. Only .scroller scrolls, so
+   the bars can never scroll away. The app bar is position: fixed (the column
+   reserves its space with padding) because iOS 26+ looks for a fixed element
+   at the top edge: with one, the status-bar area takes that element's color;
+   without one, iOS blurs and dims whatever lies under the status bar — which
+   smeared the bar's title. */
 .app {
-  position: fixed;
-  inset: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding-top: calc(env(safe-area-inset-top) + var(--bar-h));
 }
 
 .scroller {
@@ -94,12 +107,16 @@ button {
 }
 
 .appbar {
-  flex: none;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
-  background: var(--accent);
+  height: calc(env(safe-area-inset-top) + var(--bar-h));
+  /* --bar-bg is set inline on belt pages (see AppBar in App.tsx). */
+  background-color: var(--bar-bg, var(--accent));
   color: var(--accent-contrast);
-  padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
+  padding: env(safe-area-inset-top) 16px 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -147,8 +164,11 @@ button {
   flex: none;
   position: relative;
   z-index: 20;
-  height: calc(var(--tab-h) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
+  /* The home-indicator inset (34px on iPhones) is taller than the indicator
+     needs; giving 12px of it back to the tabs keeps the bar compact. */
+  --tab-inset: max(0px, env(safe-area-inset-bottom) - 12px);
+  height: calc(var(--tab-h) + var(--tab-inset));
+  padding-bottom: var(--tab-inset);
   background: var(--bg-elev);
   border-top: 1px solid var(--border);
   display: flex;
@@ -160,10 +180,11 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   color: var(--fg-muted);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .tabbar a.active {
@@ -171,7 +192,7 @@ button {
 }
 
 .tabbar .ico {
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   line-height: 1;
 }
 
@@ -813,7 +834,7 @@ button {
 }
 
 /* ---------- Belt-colored detail header ---------- */
-/* Background + text color are set inline (belt color + contrast ink). */
+/* Belt color (--bar-bg) + contrast ink are set inline. */
 .appbar.belt-head .back {
   background: rgba(255, 255, 255, 0.18);
 }
@@ -828,15 +849,20 @@ button {
 
 /* Installed on iOS the status bar is translucent with white text (see the
    `black-translucent` meta in index.html), which is unreadable on a light belt
-   color. Put a dark strip behind it; without a top inset the strip has no height. */
+   color. So on light belts the bar's own color is dark — that is what shows
+   behind the status bar, and what iOS samples for that area — and the belt
+   color is painted from below the status bar down. Without a top inset the
+   belt color covers the whole bar. */
+.appbar.belt-head--light {
+  background-color: #1f2937;
+}
+
 .appbar.belt-head--light::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: env(safe-area-inset-top);
-  background: #1f2937;
+  z-index: -1;
+  inset: env(safe-area-inset-top) 0 0 0;
+  background: var(--bar-bg);
 }
 
 .appbar.belt-head .belt {
@@ -896,20 +922,40 @@ button {
   color: var(--fg-muted);
 }
 
+.diag {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+}
+
+.diag summary {
+  cursor: pointer;
+}
+
+.diag p {
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Print ----------
    The screen shell is a fixed, clipped column; on paper the page has to flow
    so the whole grade prints, without the navigation chrome. */
 @media print {
   html,
-  body {
+  body,
+  #root {
     height: auto;
-    overflow: visible;
   }
 
   .app {
-    position: static;
+    height: auto;
     display: block;
     overflow: visible;
+    padding-top: 0;
+  }
+
+  .appbar {
+    position: static;
   }
 
   .scroller {
