@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { NavLink, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { Belt } from './components/Belt'
 import { beltContrast } from './belt'
@@ -89,17 +90,29 @@ export default function App() {
   // Registered at the app root so the service worker installs on every load,
   // not only when the settings page is open.
   const update = useAppUpdate()
+  const { pathname } = useLocation()
+  const scrollerRef = useRef<HTMLElement>(null)
+
+  // The scroller persists across routes, so start each new page at the top.
+  useLayoutEffect(() => {
+    if (scrollerRef.current) scrollerRef.current.scrollTop = 0
+  }, [pathname])
+
+  // Shell: only <main class="scroller"> scrolls; the app bar and tab bar are
+  // siblings outside it and therefore always stay in place (see theme.css).
   return (
     <div className="app">
       <AppBar />
-      <main className="content">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/grade/:id" element={<GradeDetailPage />} />
-          <Route path="/glossar" element={<GlossaryPage />} />
-          <Route path="/info" element={<SettingsPage update={update} />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
+      <main className="scroller" ref={scrollerRef}>
+        <div className="content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/grade/:id" element={<GradeDetailPage />} />
+            <Route path="/glossar" element={<GlossaryPage />} />
+            <Route path="/info" element={<SettingsPage update={update} />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </div>
       </main>
       <TabBar />
     </div>
