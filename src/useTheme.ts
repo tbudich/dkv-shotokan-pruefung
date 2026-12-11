@@ -17,6 +17,8 @@ function apply(effective: Effective) {
   if (meta) meta.setAttribute('content', effective === 'dark' ? '#0f1115' : '#b91c1c')
 }
 
+export type Theme = ReturnType<typeof useTheme>
+
 export function useTheme() {
   const [mode, setMode] = useState<ThemeMode>(initialMode)
 

@@ -59,4 +59,17 @@ describe('parseKihon', () => {
     expect(steps).toHaveLength(1)
     expect(steps[0].text).toContain('(erneute Ausholbewegung nach dem Block)')
   })
+
+  it('detects a stance that follows a glide tag ("YA, NA …")', () => {
+    // 1. Kyu, Kihon 5 as printed in the PDF.
+    const item: KihonItem = {
+      no: 5,
+      dir: 'vor',
+      stance: 'ZK',
+      text: '5 × Oi-Zuki r YA, NA Jodan Te-Nagashi-Uke / Mae-Mawashi-Geri / Gyaku-Zuki (Wendung)',
+    }
+    const { steps } = parseKihon(item)
+    expect(steps.map((s) => s.stance)).toEqual(['ZK', 'NA', 'NA', 'NA'])
+    expect(steps[1]).toMatchObject({ dir: 'zurück', text: 'YA, Jodan Te-Nagashi-Uke' })
+  })
 })

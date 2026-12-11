@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { getAdjacentGrades, getGrade } from '../data/grades'
 import { beltContrast } from '../belt'
 import { parseKihon, type StepDirOrNone } from '../kihon'
@@ -95,8 +95,10 @@ function KumiteSetup({ rows }: { rows: KumiteRow[] }) {
         <div className="su-row" key={i}>
           <span className="su-k">{r.aspect}</span>
           <span className="su-v">
-            <span className="txt-tori">{r.tori}</span>
-            <span className="su-sep" aria-hidden="true">·</span>
+            {/* Explicit spaces: without them "tori·uke" is one unbreakable word
+                and overflows the card on narrow screens. */}
+            <span className="txt-tori">{r.tori}</span>{' '}
+            <span className="su-sep" aria-hidden="true">·</span>{' '}
             <span className="txt-uke">{r.uke}</span>
           </span>
         </div>
@@ -168,12 +170,17 @@ function KumiteView({ k }: { k: KumiteBlock }) {
 
 function GradeNav({ id }: { id: string }) {
   const { prev, next } = getAdjacentGrades(id)
+  // Prev/next is a lateral move: replace the history entry (keeping its state)
+  // so "back" still leads straight to the overview. See AppBar in App.tsx.
+  const { state } = useLocation()
   return (
     <nav className="gradenav" aria-label="Grad-Navigation">
       {prev ? (
         <Link
           className="gradenav-btn prev"
           to={`/grade/${prev.id}`}
+          replace
+          state={state}
           style={{ background: prev.beltColor, color: beltContrast(prev.beltColor).fg }}
         >
           <span className="arrow" aria-hidden="true">‹</span>
@@ -191,6 +198,8 @@ function GradeNav({ id }: { id: string }) {
         <Link
           className="gradenav-btn next"
           to={`/grade/${next.id}`}
+          replace
+          state={state}
           style={{ background: next.beltColor, color: beltContrast(next.beltColor).fg }}
         >
           <span className="lbl">

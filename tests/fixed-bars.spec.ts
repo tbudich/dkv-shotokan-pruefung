@@ -64,3 +64,74 @@ test('navigating to another grade starts at the top', async ({ page }) => {
   expect(await scrollerTop(page)).toBe(0)
   await assertBarsPinned(page)
 })
+
+test('keyboard scrolling works without clicking into the page first', async ({ page }) => {
+  await page.goto('./#/grade/1-dan')
+  await expect(page.locator('.gradenav')).toBeVisible()
+  await page.keyboard.press('PageDown')
+  await expect.poll(() => scrollerTop(page)).toBeGreaterThan(0)
+  await assertBarsPinned(page)
+})
+
+test.describe('narrow phone (320px)', () => {
+  test.use({ viewport: { width: 320, height: 568 } })
+
+  test('no card content is cut off on any grade', async ({ page }) => {
+    const ids = await page.goto('./').then(() =>
+      page.locator('.grade-card').evaluateAll((els) =>
+        els.map((el) => el.getAttribute('href')!.replace('#/grade/', '')),
+      ),
+    )
+    expect(ids).toHaveLength(17)
+    for (const id of ids) {
+      await page.goto(`./#/grade/${id}`)
+      await expect(page.locator('.gradenav')).toBeVisible()
+      // Cards clip their overflow, so anything past the right edge is lost text.
+      const cut = await page.evaluate(() => {
+        const out: string[] = []
+        document.querySelectorAll('.card').forEach((card) => {
+          const edge = card.getBoundingClientRect().right
+          card.querySelectorAll('*').forEach((el) => {
+            for (const r of el.getClientRects()) {
+              if (r.width > 0 && r.right > edge - 1) {
+                out.push(`${el.className}: ${el.textContent?.slice(0, 30)}`)
+                break
+              }
+            }
+          })
+        })
+        return out
+      })
+      expect(cut, id).toEqual([])
+    }
+  })
+
+  test('the Kihon table fits the card on every grade', async ({ page }) => {
+    for (const id of ['9-kyu', '6-kyu', '1-kyu', '2-dan']) {
+      await page.goto(`./#/grade/${id}`)
+      const table = page.locator('.kihon-table')
+      await expect(table).toBeVisible()
+      const fits = await table.evaluate((el) => {
+        const card = el.closest('.card-body')!.getBoundingClientRect()
+        const rep = el.querySelector('td.c-rep')!.getBoundingClientRect()
+        return el.getBoundingClientRect().right <= card.right + 0.5 && rep.right <= card.right + 0.5
+      })
+      expect(fits, id).toBe(true)
+    }
+  })
+})
+
+test('printing flows the whole grade instead of one clipped screen', async ({ page }) => {
+  await page.goto('./#/grade/1-dan')
+  await expect(page.locator('.gradenav')).toBeVisible()
+  await page.emulateMedia({ media: 'print' })
+  const layout = await page.evaluate(() => ({
+    appPosition: getComputedStyle(document.querySelector('.app')!).position,
+    docHeight: document.documentElement.scrollHeight,
+    viewport: innerHeight,
+    tabbar: getComputedStyle(document.querySelector('.tabbar')!).display,
+  }))
+  expect(layout.appPosition).toBe('static')
+  expect(layout.tabbar).toBe('none')
+  expect(layout.docHeight).toBeGreaterThan(layout.viewport * 2)
+})

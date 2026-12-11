@@ -8,6 +8,7 @@ import { GlossaryPage } from './pages/GlossaryPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { getGrade } from './data/grades'
 import { useAppUpdate } from './useAppUpdate'
+import { useTheme } from './useTheme'
 
 function AppBar() {
   const location = useLocation()
@@ -15,6 +16,15 @@ function AppBar() {
   const match = useMatch('/grade/:id')
 
   const isDetail = !!match
+
+  // Grades opened from the overview sit directly on top of it in the history
+  // (prev/next replace the entry), so going back pops instead of pushing a
+  // second overview entry — the system back button then never re-enters the
+  // grade just left. Deep links have no overview underneath: replace instead.
+  const backToOverview = () => {
+    if ((location.state as { fromOverview?: boolean } | null)?.fromOverview) navigate(-1)
+    else navigate('/', { replace: true })
+  }
   const detailGrade = match ? getGrade(match.params.id ?? '') : undefined
 
   // Belt-tinted merged header on a resolved grade detail page.
@@ -25,7 +35,7 @@ function AppBar() {
         className={`appbar belt-head${isLight ? ' belt-head--light' : ''}`}
         style={{ background: detailGrade.beltColor, color: fg }}
       >
-        <button className="back" onClick={() => navigate('/')} aria-label="Zur Gürtel-Übersicht">
+        <button className="back" onClick={backToOverview} aria-label="Zur Gürtel-Übersicht">
           ‹
         </button>
         <Belt grade={detailGrade} />
@@ -56,7 +66,7 @@ function AppBar() {
   return (
     <header className="appbar">
       {isDetail && (
-        <button className="back" onClick={() => navigate('/')} aria-label="Zur Gürtel-Übersicht">
+        <button className="back" onClick={backToOverview} aria-label="Zur Gürtel-Übersicht">
           ‹
         </button>
       )}
@@ -90,12 +100,20 @@ export default function App() {
   // Registered at the app root so the service worker installs on every load,
   // not only when the settings page is open.
   const update = useAppUpdate()
+  // Also owned by the root, so system-scheme changes are followed on every
+  // page, not only while the settings page is mounted.
+  const theme = useTheme()
   const { pathname } = useLocation()
   const scrollerRef = useRef<HTMLElement>(null)
 
   // The scroller persists across routes, so start each new page at the top.
+  // It also takes focus: the document itself does not scroll, so keyboard
+  // scrolling (Space, PageDown, arrows) only works while focus is inside it.
   useLayoutEffect(() => {
-    if (scrollerRef.current) scrollerRef.current.scrollTop = 0
+    const scroller = scrollerRef.current
+    if (!scroller) return
+    scroller.scrollTop = 0
+    scroller.focus({ preventScroll: true })
   }, [pathname])
 
   // Shell: only <main class="scroller"> scrolls; the app bar and tab bar are
@@ -103,13 +121,13 @@ export default function App() {
   return (
     <div className="app">
       <AppBar />
-      <main className="scroller" ref={scrollerRef}>
+      <main className="scroller" ref={scrollerRef} tabIndex={-1}>
         <div className="content">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/grade/:id" element={<GradeDetailPage />} />
             <Route path="/glossar" element={<GlossaryPage />} />
-            <Route path="/info" element={<SettingsPage update={update} />} />
+            <Route path="/info" element={<SettingsPage update={update} theme={theme} />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </div>

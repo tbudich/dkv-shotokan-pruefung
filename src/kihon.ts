@@ -38,7 +38,9 @@ export function groupSteps(steps: KihonStep[]): KihonGroup[] {
   return groups
 }
 
-const STANCE_RE = /^(ZK|KK|KB|NA|SD|FD)\s+/
+// A stance abbreviation opens a step — optionally after a glide tag, because
+// the PDF prints e.g. "r YA, NA Jodan Te-Nagashi-Uke" (glide first, then stance).
+const STANCE_RE = /^((?:YA|SA),\s+)?(ZK|KK|KB|NA|SD|FD)\s+/
 // A new counted sub-group, e.g. ", 2 × Soto-Uke" — but not ", 3× rechts".
 const GROUP_SPLIT = /\s*[;,]\s*(?=\d+\s*×\s*[A-ZÄÖÜ])/
 
@@ -104,8 +106,8 @@ export function parseKihon(item: KihonItem): ParsedKihon {
       let stance = prevStance
       const sm = s.match(STANCE_RE)
       if (sm) {
-        stance = sm[1]
-        s = s.slice(sm[0].length)
+        stance = sm[2]
+        s = (sm[1] ?? '') + s.slice(sm[0].length)
         prevStance = stance
       }
 

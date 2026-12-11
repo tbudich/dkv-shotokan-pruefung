@@ -49,6 +49,7 @@ export const infoSections: InfoSection[] = [
       'In den Kumite-Teilen ist das „Zanshin“ ein wichtiges Kriterium.',
       'Die Ausführung der Techniken richtet sich nach dem Buch „Karate-Do“ und „Karate Perfekt“ von M. Nakayama.',
       'Das Hinzuziehen eines Kampfrichters beim Jiyu-Kumite darf nur ordnenden Charakter haben; eine Punktevergabe soll nicht erfolgen.',
+      'Ausrichter und Prüfer haben für einen „würdigen“ Rahmen bei der Prüfung zu sorgen (Kleidung etc.).',
       'Die Prüfungen müssen Kihon, Kata, Kumite und Bunkai entsprechend der jeweiligen Prüfung beinhalten.',
       'Zuwiderhandlungen können zur Ungültigkeitserklärung der Prüfung und zum Entzug der Prüferlizenz führen.',
     ],
@@ -58,6 +59,7 @@ export const infoSections: InfoSection[] = [
     title: 'Legende zu Grundschule und Kumite',
     body: [
       'Der Pfeil am Anfang jeder Kihon-Zeile gibt die Schrittrichtung der Technik an: → vorwärts (grün), ← rückwärts (rot), ↔ seitwärts (blau).',
+      'Wird bei einer neuen Technik/Kombination keine andere Stellung angegeben, gilt die ursprüngliche Stellung.',
     ],
     legend: [
       ['→', 'Technik mit einem Schritt vorwärts ausführen'],

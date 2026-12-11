@@ -1,16 +1,20 @@
 import { useMemo, useState } from 'react'
 import { glossary, glossaryCategories } from '../data/glossary'
+import { normalizeSearch } from '../search'
+
+// Built once: the data is static.
+const index = glossary.map((e) => ({
+  entry: e,
+  haystack: normalizeSearch(`${e.term} ${e.meaning}`),
+}))
 
 export function GlossaryPage() {
   const [q, setQ] = useState('')
-  const query = q.trim().toLowerCase()
+  const query = normalizeSearch(q)
 
   const filtered = useMemo(() => {
     if (!query) return glossary
-    return glossary.filter(
-      (e) =>
-        e.term.toLowerCase().includes(query) || e.meaning.toLowerCase().includes(query),
-    )
+    return index.filter((e) => e.haystack.includes(query)).map((e) => e.entry)
   }, [query])
 
   const byCategory = useMemo(

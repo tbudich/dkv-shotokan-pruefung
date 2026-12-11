@@ -1,5 +1,5 @@
 import { infoSections } from '../data/info'
-import { useTheme, type ThemeMode } from '../useTheme'
+import type { Theme, ThemeMode } from '../useTheme'
 import type { AppUpdate } from '../useAppUpdate'
 import { useInstallPrompt, chromeIntentUrl } from '../useInstallPrompt'
 
@@ -14,8 +14,8 @@ function formatBuildDate(iso: string): string {
   return `${d}.${m}.${y}`
 }
 
-export function SettingsPage({ update }: { update: AppUpdate }) {
-  const { mode, setMode } = useTheme()
+export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Theme }) {
+  const { mode, setMode } = theme
   const { status, checkForUpdate, applyUpdate } = update
   const { state: installState, promptInstall } = useInstallPrompt()
 

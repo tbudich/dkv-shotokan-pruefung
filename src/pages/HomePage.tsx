@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Belt } from '../components/Belt'
 import { grades, kyuGrades, danGrades } from '../data/grades'
 import { glossary } from '../data/glossary'
+import { normalizeSearch } from '../search'
 import type { Grade } from '../types'
 
 function gradeHaystack(g: Grade): string {
@@ -15,12 +16,24 @@ function gradeHaystack(g: Grade): string {
   if (g.kumite?.extra) parts.push(...g.kumite.extra)
   g.kumite?.rows?.forEach((r) => parts.push(r.tori, r.uke))
   if (g.bunkai) parts.push(g.bunkai)
-  return parts.join(' ').toLowerCase()
+  return normalizeSearch(parts.join(' '))
 }
 
-function GradeRow({ g }: { g: Grade }) {
+// Built once: the data is static.
+const gradeIndex = grades.map((g) => ({ grade: g, haystack: gradeHaystack(g) }))
+const glossaryIndex = glossary.map((e) => ({
+  entry: e,
+  haystack: normalizeSearch(`${e.term} ${e.meaning}`),
+}))
+
+function GradeRow({ g, onOpen }: { g: Grade; onOpen: () => void }) {
   return (
-    <Link className="grade-card" to={`/grade/${g.id}`}>
+    <Link
+      className="grade-card"
+      to={`/grade/${g.id}`}
+      state={{ fromOverview: true }}
+      onClick={onOpen}
+    >
       <Belt grade={g} />
       <div className="meta">
         <div className="title">{g.title}</div>
@@ -32,20 +45,27 @@ function GradeRow({ g }: { g: Grade }) {
 }
 
 export function HomePage() {
-  const [q, setQ] = useState('')
-  const query = q.trim().toLowerCase()
+  const location = useLocation()
+  const navigate = useNavigate()
+  // Coming back from a grade restores the search that led there (see below).
+  const [q, setQ] = useState(() => (location.state as { q?: string } | null)?.q ?? '')
+  const query = normalizeSearch(q)
+
+  // Opening a grade first stamps the current search onto this history entry,
+  // so returning to the overview (back button / system back) finds it again.
+  const rememberSearch = () => {
+    const stored = (location.state as { q?: string } | null)?.q ?? ''
+    if (q !== stored) navigate(location, { replace: true, state: { q } })
+  }
 
   const matchedGrades = useMemo(() => {
     if (!query) return null
-    return grades.filter((g) => gradeHaystack(g).includes(query))
+    return gradeIndex.filter((g) => g.haystack.includes(query)).map((g) => g.grade)
   }, [query])
 
   const matchedTerms = useMemo(() => {
     if (!query) return []
-    return glossary.filter(
-      (e) =>
-        e.term.toLowerCase().includes(query) || e.meaning.toLowerCase().includes(query),
-    )
+    return glossaryIndex.filter((e) => e.haystack.includes(query)).map((e) => e.entry)
   }, [query])
 
   return (
@@ -66,13 +86,13 @@ export function HomePage() {
           <div className="section-label">Kyu-Grade</div>
           <div className="grade-grid">
             {kyuGrades.map((g) => (
-              <GradeRow key={g.id} g={g} />
+              <GradeRow key={g.id} g={g} onOpen={rememberSearch} />
             ))}
           </div>
           <div className="section-label">Dan-Grade</div>
           <div className="grade-grid">
             {danGrades.map((g) => (
-              <GradeRow key={g.id} g={g} />
+              <GradeRow key={g.id} g={g} onOpen={rememberSearch} />
             ))}
           </div>
         </>
@@ -83,7 +103,7 @@ export function HomePage() {
               <div className="section-label">Grade ({matchedGrades.length})</div>
               <div className="grade-grid">
                 {matchedGrades.map((g) => (
-                  <GradeRow key={g.id} g={g} />
+                  <GradeRow key={g.id} g={g} onOpen={rememberSearch} />
                 ))}
               </div>
             </>

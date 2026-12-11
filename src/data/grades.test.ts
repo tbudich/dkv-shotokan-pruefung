@@ -51,3 +51,33 @@ describe('getAdjacentGrades', () => {
     expect(getAdjacentGrades('nope')).toEqual({})
   })
 })
+
+// Spot checks against the source PDF (pdfs/, pages 15–16) for content that was
+// once transcribed wrongly.
+describe('Dan content matches the PDF', () => {
+  const dirs = (id: string) =>
+    Object.fromEntries(getGrade(id)!.kihon.map((k) => [k.no, k.dir]))
+
+  it('1. Dan: Kihon 2, 4 and 6 step backward, the rest forward', () => {
+    const d = dirs('1-dan')
+    for (let no = 1; no <= 12; no++) {
+      expect(d[no], `Kihon ${no}`).toBe([2, 4, 6].includes(no) ? 'zurück' : 'vor')
+    }
+  })
+
+  it('2. Dan: only Kihon 2 steps backward', () => {
+    const d = dirs('2-dan')
+    for (let no = 1; no <= 10; no++) {
+      expect(d[no], `Kihon ${no}`).toBe(no === 2 ? 'zurück' : 'vor')
+    }
+  })
+
+  it('1./2. Dan: the Tori/Uke table is the Jiyu-Ippon-Kumite', () => {
+    for (const id of ['1-dan', '2-dan']) {
+      const k = getGrade(id)!.kumite!
+      expect(k.form).toBe('Jiyu-Ippon-Kumite')
+      expect(k.extra).toEqual(['Jiyu-Kumite'])
+      expect(k.note).not.toMatch(/Die Tabelle beschreibt/)
+    }
+  })
+})

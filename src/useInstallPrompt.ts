@@ -34,56 +34,61 @@ export function chromeIntentUrl(): string {
   return `intent://${host}${pathname}${search}${hash}#Intent;scheme=https;package=com.android.chrome;end`
 }
 
+// Chrome fires `beforeinstallprompt` once, shortly after load — usually before
+// the settings page (the only consumer) has ever mounted. So the event is
+// captured here at module load and kept until it is used; the hook just reads
+// this shared state.
+let deferredPrompt: BeforeInstallPromptEvent | null = null
+let installed = false
+const subscribers = new Set<() => void>()
+const notify = () => subscribers.forEach((fn) => fn())
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault()
+    // Samsung's native install yields a Play-Protect-distrusted WebAPK;
+    // keep steering those users to Chrome instead of offering the prompt.
+    if (isSamsungInternet()) return
+    deferredPrompt = e as BeforeInstallPromptEvent
+    notify()
+  })
+  window.addEventListener('appinstalled', () => {
+    installed = true
+    deferredPrompt = null
+    notify()
+  })
+}
+
+function resolveState(): InstallState {
+  if (installed || isStandalone()) return 'installed'
+  if (isSamsungInternet()) return 'samsung'
+  if (deferredPrompt) return 'available'
+  if (isIos()) return 'ios'
+  return 'unsupported'
+}
+
 export function useInstallPrompt() {
   const [state, setState] = useState<InstallState>('checking')
-  const [promptEvent, setPromptEvent] =
-    useState<BeforeInstallPromptEvent | null>(null)
 
   useEffect(() => {
-    if (isStandalone()) {
-      setState('installed')
-      return
-    }
-
-    const samsung = isSamsungInternet()
-
-    const onBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault()
-      // Samsung's native install yields a Play-Protect-distrusted WebAPK;
-      // keep steering those users to Chrome instead of upgrading to 'available'.
-      if (samsung) return
-      setPromptEvent(e as BeforeInstallPromptEvent)
-      setState('available')
-    }
-    const onInstalled = () => {
-      setState('installed')
-      setPromptEvent(null)
-    }
-
-    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt)
-    window.addEventListener('appinstalled', onInstalled)
-
-    // Resolve non-prompt fallbacks. If beforeinstallprompt fires (Chromium,
-    // non-Samsung), the handler above upgrades the state to 'available'.
-    if (samsung) setState('samsung')
-    else if (isIos()) setState('ios')
-    else setState('unsupported')
-
+    const sync = () => setState(resolveState())
+    sync()
+    subscribers.add(sync)
     return () => {
-      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt)
-      window.removeEventListener('appinstalled', onInstalled)
+      subscribers.delete(sync)
     }
   }, [])
 
   const promptInstall = async () => {
-    if (!promptEvent) return
-    await promptEvent.prompt()
-    const { outcome } = await promptEvent.userChoice
+    const event = deferredPrompt
+    if (!event) return
     // The event can only be prompted once; drop it either way.
-    setPromptEvent(null)
-    // On accept, the 'appinstalled' listener flips state to 'installed'.
-    // On dismiss, fall back to guidance instead of a dead 'available' button.
-    if (outcome !== 'accepted') setState('unsupported')
+    deferredPrompt = null
+    await event.prompt()
+    const { outcome } = await event.userChoice
+    // On dismiss this falls back to guidance instead of a dead button.
+    if (outcome === 'accepted') installed = true
+    notify()
   }
 
   return { state, promptInstall }

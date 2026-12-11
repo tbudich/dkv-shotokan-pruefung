@@ -490,20 +490,20 @@ export const grades: Grade[] = [
     group: 'Dan-Grade',
     kihon: [
       { no: 1, dir: 'vor', stance: 'ZK', text: '5 × Sanbon-Zuki' },
-      { no: 2, dir: 'vor', stance: 'ZK', text: '2 × Age-Uke / Gyaku-Zuki, 2 × Soto-Uke / Gyaku-Zuki' },
+      { no: 2, dir: 'zurück', stance: 'ZK', text: '2 × Age-Uke / Gyaku-Zuki, 2 × Soto-Uke / Gyaku-Zuki' },
       {
         no: 3, dir: 'vor',
         stance: 'ZK',
         text: '2 × Mae-Geri / Uraken-Uchi, 2 × Mawashi-Geri (Jodan oder Chudan) / Gyaku-Zuki',
       },
       {
-        no: 4, dir: 'vor',
+        no: 4, dir: 'zurück',
         stance: 'ZK',
         text: '2 × Uchi-Uke / Gyaku-Zuki, 2 × Gedan-Barai / Gyaku-Zuki',
       },
       { no: 5, dir: 'vor', stance: 'ZK', text: '2 × Yoko-Geri Kekomi, 2 × Ushiro-Geri' },
       {
-        no: 6, dir: 'vor',
+        no: 6, dir: 'zurück',
         stance: 'KK',
         text: '2 × Shuto-Uke / ZK Gyaku-Nukite, 2 × KK Shuto-Uke / ZK Gyaku-Haito-Uchi',
       },
@@ -533,8 +533,8 @@ export const grades: Grade[] = [
     bunkai:
       'Drei Verteidigungs-Anwendungen mit Partner aus dem Kihon-Programm sowie drei Bunkai-Anwendungen aus der gewählten Tokui Kata.',
     kumite: {
-      form: 'Jiyu-Kumite',
-      extra: ['Jiyu-Ippon-Kumite'],
+      form: 'Jiyu-Ippon-Kumite',
+      extra: ['Jiyu-Kumite'],
       rows: [
         {
           aspect: 'Ausgangsstellung',
@@ -554,7 +554,7 @@ export const grades: Grade[] = [
           uke: 'frei',
         },
       ],
-      note: 'Die Tabelle beschreibt das Jiyu-Kumite. Abwehr und Gegenangriff sind frei. Es sind Yori-Ashi/Suri-Ashi (Gleitbewegung) und Kai-Ashi (Schritt) zu zeigen. Der Gegenangriff wird zu Kamae zurückgenommen. Es sind unterschiedliche Ausweichbewegungen sowie Faust- und Fußtechniken als Konter zu zeigen.',
+      note: 'Abwehr und Gegenangriff sind frei. Es sind Yori-Ashi/Suri-Ashi (Gleitbewegung) und Kai-Ashi (Schritt) zu zeigen. Der Gegenangriff wird zu Kamae zurückgenommen. Es sind unterschiedliche Ausweichbewegungen sowie Faust- und Fußtechniken als Konter zu zeigen.',
     },
   },
   {
@@ -567,7 +567,7 @@ export const grades: Grade[] = [
     group: 'Dan-Grade',
     kihon: [
       { no: 1, dir: 'vor', stance: 'ZK', text: '5 × Kizami-Zuki (SA) v Ren-Zuki' },
-      { no: 2, dir: 'vor', stance: 'ZK', text: '5 × Age-Uke / Soto-Uke (gleicher Arm) / Gyaku-Zuki' },
+      { no: 2, dir: 'zurück', stance: 'ZK', text: '5 × Age-Uke / Soto-Uke (gleicher Arm) / Gyaku-Zuki' },
       { no: 3, dir: 'vor', stance: 'ZK', text: '5 × Gyaku-Zuki (im Stand) v Uraken / Gyaku-Zuki (Wendung)' },
       { no: 4, dir: 'vor', stance: 'ZK', text: '5 × Mae-Geri v Mawashi-Geri / Uraken / Gyaku-Zuki (Wendung)' },
       {
@@ -604,8 +604,8 @@ export const grades: Grade[] = [
     bunkai:
       'Drei Verteidigungs-Anwendungen mit Partner aus dem Kihon-Programm sowie drei Bunkai-Anwendungen aus der gewählten Tokui Kata.',
     kumite: {
-      form: 'Jiyu-Kumite',
-      extra: ['Jiyu-Ippon-Kumite'],
+      form: 'Jiyu-Ippon-Kumite',
+      extra: ['Jiyu-Kumite'],
       rows: [
         {
           aspect: 'Ausgangsstellung',
@@ -633,7 +633,7 @@ export const grades: Grade[] = [
           uke: 'frei',
         },
       ],
-      note: 'Die Tabelle beschreibt das Jiyu-Kumite. Abwehr und Gegenangriff sind frei. Es sind Yori-Ashi/Suri-Ashi (Gleitbewegung) und Kai-Ashi (Schritt) zu zeigen. Der Gegenangriff wird zu Kamae zurückgenommen. Es sind unterschiedliche Ausweichbewegungen sowie Faust- und Fußtechniken als Konter zu zeigen.',
+      note: 'Abwehr und Gegenangriff sind frei. Es sind Yori-Ashi/Suri-Ashi (Gleitbewegung) und Kai-Ashi (Schritt) zu zeigen. Der Gegenangriff wird zu Kamae zurückgenommen. Es sind unterschiedliche Ausweichbewegungen sowie Faust- und Fußtechniken als Konter zu zeigen.',
     },
   },
   {
