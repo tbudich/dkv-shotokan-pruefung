@@ -25,7 +25,7 @@ jobs:
   # if any step fails, `deploy` never runs. The build happens exactly once here
   # (the Playwright webServer only previews this dist, it does not rebuild).
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,7 +47,7 @@ jobs:
 
   deploy:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
@@ -59,7 +59,7 @@ jobs:
 
   verify:
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Only needs to checkout and make outbound HTTP requests; drop the
     # workflow-level pages:write / id-token:write.
     permissions:
