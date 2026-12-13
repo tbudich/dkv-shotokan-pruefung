@@ -1,4 +1,5 @@
 import { officialPdf } from '../data/info'
+import { ExternalLink } from '../components/ExternalLink'
 import type { Theme, ThemeMode } from '../useTheme'
 import type { AppUpdate } from '../useAppUpdate'
 import { useInstallPrompt, chromeIntentUrl } from '../useInstallPrompt'
@@ -64,14 +65,12 @@ export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Them
             <br />
             <span className="pdf-stand">{officialPdf.stand}</span>
           </p>
-          <a className="btn" href={officialPdf.url} target="_blank" rel="noopener noreferrer">
+          <ExternalLink className="btn" href={officialPdf.url}>
             Offizielles PDF öffnen
-          </a>
+          </ExternalLink>
           <p className="pdf-hint">
             Öffnet das Original auf karate.de (Internet nötig). Maßgeblich ist stets das PDF.{' '}
-            <a href={officialPdf.downloadsUrl} target="_blank" rel="noopener noreferrer">
-              Alle DKV-Downloads
-            </a>
+            <ExternalLink href={officialPdf.downloadsUrl}>Alle DKV-Downloads</ExternalLink>
           </p>
         </div>
       </section>
