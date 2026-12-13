@@ -8,7 +8,7 @@ import type { Grade } from '../types'
 
 function gradeHaystack(g: Grade): string {
   const parts: string[] = [g.title, g.belt, g.group]
-  g.kihon.forEach((k) => parts.push(k.text, k.stance ?? ''))
+  g.kihon.forEach((k) => parts.push(k.text, k.alt ?? '', k.stance ?? ''))
   if (g.kata?.list) parts.push(...g.kata.list)
   if (g.kata?.tokui) parts.push(g.kata.tokui)
   if (g.kata?.shitei) parts.push(g.kata.shitei)

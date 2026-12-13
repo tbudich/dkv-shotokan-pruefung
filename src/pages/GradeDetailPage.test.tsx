@@ -51,3 +51,16 @@ describe('GradeDetailPage Kumite layouts', () => {
     expect(screen.getByText(/Grad nicht gefunden/)).toBeInTheDocument()
   })
 })
+
+describe('GradeDetailPage Kihon alternatives', () => {
+  it('shows both variants of 2. Kyu combination 6', () => {
+    const { container } = renderGrade('2-kyu')
+    const alt = container.querySelector('tr.alt-start')
+    expect(alt).toBeInTheDocument()
+    expect(alt).toHaveTextContent(/oder wahlweise/)
+    expect(alt).toHaveTextContent(/Ashi-Barai/)
+    // The main variant must not carry the alternative in its text.
+    const steps = [...container.querySelectorAll('.step .txt')].map((e) => e.textContent)
+    expect(steps.some((t) => t?.includes('oder'))).toBe(false)
+  })
+})

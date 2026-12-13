@@ -312,7 +312,8 @@ export const grades: Grade[] = [
       {
         no: 7, dir: 'vor',
         stance: 'ZK',
-        text: '5 × Ura-Mawashi-Geri / Gyaku-Zuki oder alternativ 5 × Ashi-Barai (hinteres Bein) / Gyaku-Zuki (Wendung)',
+        text: '5 × Ura-Mawashi-Geri / Gyaku-Zuki (Wendung)',
+        alt: '5 × Ashi-Barai (hinteres Bein) / Gyaku-Zuki',
       },
     ],
     kata: { list: ['Tekki Shodan'] },
@@ -366,7 +367,8 @@ export const grades: Grade[] = [
       {
         no: 6, dir: 'vor',
         stance: 'ZK',
-        text: '5 × Kizami-Zuki YA / Gyaku-Zuki v Ura-Mawashi oder wahlweise Kizami-Zuki YA / Gyaku-Zuki v Ashi-Barai / Gyaku-Zuki (Wendung)',
+        text: '5 × Kizami-Zuki YA / Gyaku-Zuki v Ura-Mawashi-Geri (Wendung)',
+        alt: '5 × Kizami-Zuki YA / Gyaku-Zuki v Ashi-Barai / Gyaku-Zuki',
       },
       { no: 7, dir: 'vor', stance: 'ZK', text: '5 × Kizami-Zuki YA / Ushiro-Geri / Gyaku-Zuki (Wendung)' },
     ],
@@ -523,7 +525,8 @@ export const grades: Grade[] = [
       {
         no: 12, dir: 'vor',
         stance: 'ZK',
-        text: '5 × Mae-Mawashi-Geri v Ura-Mawashi-Geri / Gyaku-Zuki (alternativ Yoko-Geri Kekomi / Gyaku-Zuki) (Wendung)',
+        text: '5 × Mae-Mawashi-Geri v Ura-Mawashi-Geri / Gyaku-Zuki (Wendung)',
+        alt: '5 × Mae-Mawashi-Geri v Yoko-Geri Kekomi / Gyaku-Zuki',
       },
     ],
     kata: {
@@ -578,7 +581,8 @@ export const grades: Grade[] = [
       {
         no: 6, dir: 'vor',
         stance: 'ZK',
-        text: '5 × Mae-Ashi-Geri v Ura-Mawashi-Geri / Gyaku-Zuki, oder nach eigener Wahl Mae-Ashi-Geri / Ushiro-Geri / Gyaku-Zuki (Wendung)',
+        text: '5 × Mae-Ashi-Geri v Ura-Mawashi-Geri / Gyaku-Zuki (Wendung)',
+        alt: '5 × Mae-Ashi-Geri / Ushiro-Geri / Gyaku-Zuki',
       },
       { no: 7, dir: 'vor', stance: 'ZK', text: '5 × Yoko-Geri Kekomi (vorderes Bein) / Ushiro-Geri (Wendung)' },
       {

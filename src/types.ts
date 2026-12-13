@@ -15,6 +15,12 @@ export interface KihonItem {
   dir?: StepDir
   /** The technique / combination description. */
   text: string
+  /**
+   * Alternative combination the examinee may show instead ("oder wahlweise …"
+   * in the PDF). Same notation as `text`; starts with the item's stance and
+   * direction. Notes like "(Wendung)" belong on `text` and apply to both.
+   */
+  alt?: string
 }
 
 /** One row of a Tori/Uke Kumite table. */

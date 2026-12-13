@@ -459,6 +459,19 @@ button {
   overflow-wrap: anywhere;
 }
 
+.kihon-table tr.alt-start td {
+  border-top: 1px dashed var(--border);
+}
+
+.alt-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  padding-bottom: 2px;
+}
+
 .combo-note {
   font-size: 0.8rem;
   color: var(--fg-muted);

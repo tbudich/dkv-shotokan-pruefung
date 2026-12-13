@@ -38,30 +38,44 @@ function KihonTable({ items }: { items: KihonItem[] }) {
       </thead>
       <tbody>
         {items.flatMap((item) => {
-          const { groups, notes } = parseKihon(item)
-          return groups.map((g, gi) => (
-            <tr key={`${item.no}-${gi}`} className={gi === 0 ? 'combo-start' : ''}>
-              <td className="c-no">{gi === 0 ? `${item.no}.` : ''}</td>
-              <td>
-                {g.steps.map((s, i) => (
-                  <div className="step" key={i}>
-                    <StepArrow dir={s.dir} />
-                    {s.stance && <span className="stance">{s.stance}</span>}
-                    <span className="txt">{s.text}</span>
-                  </div>
-                ))}
-                {gi === groups.length - 1 &&
-                  notes.map((n, i) => (
-                    <div className="combo-note" key={i}>
-                      {n}
-                    </div>
-                  ))}
-              </td>
-              <td className="c-rep">
-                <Rep count={g.count} />
-              </td>
-            </tr>
-          ))
+          const main = parseKihon(item)
+          const alt = item.alt ? parseKihon({ ...item, text: item.alt }) : undefined
+          const notes = [...main.notes, ...(alt?.notes ?? [])]
+          const variants = alt ? [main.groups, alt.groups] : [main.groups]
+          const lastVariant = variants.length - 1
+          return variants.flatMap((groups, vi) =>
+            groups.map((g, gi) => {
+              const first = vi === 0 && gi === 0
+              const isLast = vi === lastVariant && gi === groups.length - 1
+              const cls = [first && 'combo-start', vi > 0 && gi === 0 && 'alt-start']
+                .filter(Boolean)
+                .join(' ')
+              return (
+                <tr key={`${item.no}-${vi}-${gi}`} className={cls || undefined}>
+                  <td className="c-no">{first ? `${item.no}.` : ''}</td>
+                  <td>
+                    {vi > 0 && gi === 0 && <div className="alt-label">oder wahlweise</div>}
+                    {g.steps.map((s, i) => (
+                      <div className="step" key={i}>
+                        <StepArrow dir={s.dir} />
+                        {s.stance && <span className="stance">{s.stance}</span>}
+                        <span className="txt">{s.text}</span>
+                      </div>
+                    ))}
+                    {isLast &&
+                      notes.map((n, i) => (
+                        <div className="combo-note" key={i}>
+                          {n}
+                        </div>
+                      ))}
+                  </td>
+                  <td className="c-rep">
+                    <Rep count={g.count} />
+                  </td>
+                </tr>
+              )
+            }),
+          )
         })}
       </tbody>
     </table>

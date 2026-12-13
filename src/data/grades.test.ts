@@ -81,3 +81,15 @@ describe('Dan content matches the PDF', () => {
     }
   })
 })
+
+describe('Kihon alternatives', () => {
+  it('keeps "oder" alternatives out of the main combination text', () => {
+    for (const g of grades) {
+      for (const k of g.kihon) {
+        // Alternatives inside parentheses refer to a single technique and stay inline.
+        const outside = k.text.replace(/\([^()]*\)/g, '')
+        expect(outside, `${g.id} #${k.no}`).not.toMatch(/\b(oder|alternativ|wahlweise)\b/)
+      }
+    }
+  })
+})
