@@ -57,4 +57,13 @@ describe('SettingsPage', () => {
     rerender(<Page update={makeUpdate({ status: 'error' })} />)
     expect(screen.getByText(/Prüfung nicht möglich/)).toBeInTheDocument()
   })
+
+  it('links to the official PDF on karate.de, opening outside the app shell', () => {
+    render(<Page update={makeUpdate()} />)
+    expect(screen.getByRole('heading', { name: 'PDF-Version' })).toBeInTheDocument()
+    const link = screen.getByRole('link', { name: /Offizielles PDF öffnen/ })
+    expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/www\.karate\.de\/.+\.pdf$/))
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
+  })
 })

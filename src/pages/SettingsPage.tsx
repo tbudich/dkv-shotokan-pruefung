@@ -1,3 +1,4 @@
+import { officialPdf } from '../data/info'
 import type { Theme, ThemeMode } from '../useTheme'
 import type { AppUpdate } from '../useAppUpdate'
 import { useInstallPrompt, chromeIntentUrl } from '../useInstallPrompt'
@@ -52,6 +53,26 @@ export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Them
               </button>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="card">
+        <h3>PDF-Version</h3>
+        <div className="card-body">
+          <p className="bodytext">
+            {officialPdf.title}
+            <br />
+            <span className="pdf-stand">{officialPdf.stand}</span>
+          </p>
+          <a className="btn" href={officialPdf.url} target="_blank" rel="noopener noreferrer">
+            Offizielles PDF öffnen
+          </a>
+          <p className="pdf-hint">
+            Öffnet das Original auf karate.de (Internet nötig). Maßgeblich ist stets das PDF.{' '}
+            <a href={officialPdf.downloadsUrl} target="_blank" rel="noopener noreferrer">
+              Alle DKV-Downloads
+            </a>
+          </p>
         </div>
       </section>
 

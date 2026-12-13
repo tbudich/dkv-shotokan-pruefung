@@ -2,6 +2,19 @@ import type { InfoSection } from '../types'
 
 // Vorwort, Stufenbeschreibungen, Grundsätze und Legende (PDF S. 1–4).
 
+/**
+ * The official PDF this app is transcribed from, hosted by the DKV. Linked, not
+ * bundled: the PDF forbids copies without the DKV's permission. Byte-identical
+ * to pdfs/PO-Shotokan-9Kyu-bis-8Dan.pdf as of 13.12.2026 — when the DKV
+ * publishes a new version, update the data, this URL and `stand` together.
+ */
+export const officialPdf = {
+  title: 'Prüfungsordnung Shotokan im DKV (9.\u00a0Kyu\u00a0–\u00a08.\u00a0Dan)',
+  stand: 'Stand 01.01.2023, redaktionelle Änderungen 20.03.2024 und 09.12.2025',
+  url: 'https://www.karate.de/de-wAssets/docs/service/downloads/Pruefungswesen-und-DAN-Antraege/Puerfungsordnungen/PO-Shotokan-9.-Kyu-bis-8.-Dan-ab-Januar-2023_redaktionelle-Aenderungen-20.03.2024-und-am-09.12.2025.pdf',
+  downloadsUrl: 'https://www.karate.de/de/service/downloads.php',
+}
+
 export const infoSections: InfoSection[] = [
   {
     id: 'vorwort',
