@@ -30,7 +30,22 @@ describe('App routing', () => {
     expect(screen.getByRole('heading', { name: /Glossar/ })).toBeInTheDocument()
   })
 
-  it('titles the settings route', () => {
+  it('titles the settings route, which holds only app options', () => {
+    renderApp('/einstellung')
+    expect(screen.getByRole('heading', { name: /Einstellung/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Darstellung' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /Grundsätze für die Prüfungen/ })).toBeNull()
+  })
+
+  it('shows the exam notes on their own route', () => {
+    renderApp('/hinweise')
+    expect(screen.getByRole('heading', { name: /Hinweise/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Grundsätze für die Prüfungen/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Legende zu Grundschule/ })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Darstellung' })).toBeNull()
+  })
+
+  it('redirects the old /info route to the settings', () => {
     renderApp('/info')
     expect(screen.getByRole('heading', { name: /Einstellung/ })).toBeInTheDocument()
   })

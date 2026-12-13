@@ -32,7 +32,8 @@ There is no test suite. After data/UI changes, verify with `npm run build` (it t
   (instead of a `kihon` array for 3.–8. Dan), and `kumite.extra` for free-form forms. The detail
   page conditionally renders each section, so missing fields simply hide.
 - **Routing:** `HashRouter` (chosen for static/sub-path hosting). Routes in `src/App.tsx`:
-  `/`, `/grade/:id`, `/glossar`, `/info`. The app shell (top app bar with route-derived title +
+  `/`, `/grade/:id`, `/hinweise` (exam notes from `info.ts`), `/glossar`,
+  `/einstellung` (settings; `/info` redirects there). The app shell (top app bar with route-derived title +
   bottom tab bar) lives in `App.tsx`; `getGrade(id)` resolves the detail route and the app-bar title.
 - **Search** is client-side over the bundled data (no index/back-end): `HomePage` builds a
   per-grade haystack and also matches glossary entries; `GlossaryPage` filters by category.

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test.describe('settings buttons', () => {
   test('theme buttons switch and persist the data-theme', async ({ page }) => {
-    await page.goto('#/info')
+    await page.goto('#/einstellung')
     await page.getByRole('button', { name: 'Dunkel' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 
@@ -15,7 +15,7 @@ test.describe('settings buttons', () => {
 
   test('System theme button activates system mode', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' })
-    await page.goto('#/info')
+    await page.goto('#/einstellung')
     // Put the app into a known non-system state so the System click provably changes it.
     await page.getByRole('button', { name: 'Dunkel' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
@@ -27,7 +27,7 @@ test.describe('settings buttons', () => {
   })
 
   test('update button settles into a terminal state (best-effort)', async ({ page }) => {
-    await page.goto('#/info')
+    await page.goto('#/einstellung')
     const check = page.getByRole('button', { name: /Nach Updates suchen/ })
     await check.click()
     // After clicking, the button is disabled while checking. We wait for it to

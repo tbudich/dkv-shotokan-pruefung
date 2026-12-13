@@ -1,4 +1,3 @@
-import { infoSections } from '../data/info'
 import type { Theme, ThemeMode } from '../useTheme'
 import type { AppUpdate } from '../useAppUpdate'
 import { useInstallPrompt, chromeIntentUrl } from '../useInstallPrompt'
@@ -129,32 +128,6 @@ export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Them
           <Diagnostics />
         </div>
       </section>
-
-      {infoSections.map((s) => (
-        <section className="card" key={s.id}>
-          <h3>{s.title}</h3>
-          <div className="card-body">
-            {s.body?.map((p, i) => (
-              <p className="bodytext" key={i}>
-                {p}
-              </p>
-            ))}
-            {s.bullets && (
-              <ul>
-                {s.bullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            )}
-            {s.legend?.map(([k, v]) => (
-              <div className="kv" key={k}>
-                <div className="k">{k}</div>
-                {v}
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
     </div>
   )
 }

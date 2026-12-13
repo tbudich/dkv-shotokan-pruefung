@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
-import { NavLink, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom'
+import { Navigate, NavLink, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { Belt } from './components/Belt'
 import { beltContrast } from './belt'
 import { HomePage } from './pages/HomePage'
 import { GradeDetailPage } from './pages/GradeDetailPage'
 import { GlossaryPage } from './pages/GlossaryPage'
 import { SettingsPage } from './pages/SettingsPage'
+import { HintsPage } from './pages/HintsPage'
 import { getGrade } from './data/grades'
 import { useAppUpdate } from './useAppUpdate'
 import { useTheme } from './useTheme'
@@ -54,9 +55,12 @@ function AppBar() {
   if (location.pathname.startsWith('/glossar')) {
     title = 'Glossar'
     subtitle = 'Japanische Begriffe'
-  } else if (location.pathname.startsWith('/info')) {
+  } else if (location.pathname.startsWith('/hinweise')) {
+    title = 'Hinweise'
+    subtitle = 'Grundsätze & Legende'
+  } else if (location.pathname.startsWith('/einstellung')) {
     title = 'Einstellung'
-    subtitle = 'Darstellung & Grundsätze'
+    subtitle = 'Darstellung & App'
   } else if (isDetail) {
     // Detail route but grade id not found.
     title = 'Grad'
@@ -84,11 +88,15 @@ function TabBar() {
         <span className="ico">🥋</span>
         Gürtel
       </NavLink>
+      <NavLink to="/hinweise">
+        <span className="ico">📋</span>
+        Hinweise
+      </NavLink>
       <NavLink to="/glossar">
         <span className="ico">📖</span>
         Glossar
       </NavLink>
-      <NavLink to="/info">
+      <NavLink to="/einstellung">
         <span className="ico">⚙️</span>
         Einstellung
       </NavLink>
@@ -127,7 +135,13 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/grade/:id" element={<GradeDetailPage />} />
             <Route path="/glossar" element={<GlossaryPage />} />
-            <Route path="/info" element={<SettingsPage update={update} theme={theme} />} />
+            <Route path="/hinweise" element={<HintsPage />} />
+            <Route
+              path="/einstellung"
+              element={<SettingsPage update={update} theme={theme} />}
+            />
+            {/* Old route of the settings page (before Hinweise moved out). */}
+            <Route path="/info" element={<Navigate to="/einstellung" replace />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </div>

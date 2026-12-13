@@ -1,14 +1,19 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('tab bar + back button', () => {
-  test('tabs route to overview, glossary, and settings', async ({ page }) => {
+  test('tabs route to overview, Hinweise, glossary, and settings', async ({ page }) => {
     await page.goto('#/')
     await page.getByRole('link', { name: /Glossar/ }).click()
     await expect(page).toHaveURL(/#\/glossar/)
     await expect(page.getByRole('heading', { name: /Glossar/ })).toBeVisible()
 
+    await page.getByRole('link', { name: /Hinweise/ }).click()
+    await expect(page).toHaveURL(/#\/hinweise/)
+    await expect(page.getByRole('heading', { name: /Hinweise/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Legende zu Grundschule/ })).toBeVisible()
+
     await page.getByRole('link', { name: /Einstellung/ }).click()
-    await expect(page).toHaveURL(/#\/info/)
+    await expect(page).toHaveURL(/#\/einstellung/)
     await expect(page.getByRole('heading', { name: /Einstellung/ })).toBeVisible()
 
     await page.getByRole('link', { name: /Gürtel/ }).click()

@@ -50,7 +50,7 @@ test.describe('deployment', () => {
     // Commit freshness is gated by the dedicated test above; here we only check
     // that the UI renders the version that version.json reports.
     const json = await (await request.get('version.json')).json()
-    await page.goto('#/info')
+    await page.goto('#/einstellung')
     const versionLine = page.locator('.app-version')
     await expect(versionLine).toBeVisible()
     await expect(versionLine).toContainText('Version')
