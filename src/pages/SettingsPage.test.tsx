@@ -67,13 +67,13 @@ describe('SettingsPage', () => {
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
   })
 
-  it('opens the PDF as a plain link in the installed app (iOS swallows target=_blank)', () => {
+  it('opens the PDF in Safari from the installed iOS app', () => {
     const nav = navigator as Navigator & { standalone?: boolean }
     Object.defineProperty(nav, 'standalone', { value: true, configurable: true })
     try {
       render(<Page update={makeUpdate()} />)
       const link = screen.getByRole('link', { name: /Offizielles PDF öffnen/ })
-      expect(link).toHaveAttribute('href', expect.stringMatching(/\.pdf$/))
+      expect(link).toHaveAttribute('href', expect.stringMatching(/^x-safari-https:\/\/www\.karate\.de\/.+\.pdf$/))
       expect(link).not.toHaveAttribute('target')
     } finally {
       delete nav.standalone

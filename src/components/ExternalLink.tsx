@@ -1,19 +1,26 @@
 import type { AnchorHTMLAttributes } from 'react'
-import { isStandalone } from '../useInstallPrompt'
+import { fallbackIfStillVisible, systemBrowserUrl } from '../systemBrowser'
+
+type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
 
 /**
  * Link to another site. In a normal browser it opens a new tab. In the installed
- * app (standalone) it is a plain link instead: iOS home-screen apps often swallow
- * `target="_blank"` taps, while a plain out-of-scope link opens reliably in an
- * in-app browser sheet (iOS) / Custom Tab (Android) on top of the app.
+ * app it opens in the system browser (Safari / Chrome), see systemBrowser.ts.
  */
-export function ExternalLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
-  const newTab = !isStandalone()
+export function ExternalLink({ href, onClick, ...rest }: Props) {
+  const system = systemBrowserUrl(href)
+  if (!system) {
+    return <a {...rest} href={href} onClick={onClick} target="_blank" rel="noopener noreferrer" />
+  }
   return (
     <a
-      {...props}
-      target={newTab ? '_blank' : undefined}
-      rel={newTab ? 'noopener noreferrer' : undefined}
+      {...rest}
+      href={system}
+      data-href={href}
+      onClick={(e) => {
+        onClick?.(e)
+        fallbackIfStillVisible(href)
+      }}
     />
   )
 }

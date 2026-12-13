@@ -69,7 +69,7 @@ export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Them
             Offizielles PDF öffnen
           </ExternalLink>
           <p className="pdf-hint">
-            Öffnet das Original auf karate.de (Internet nötig). Maßgeblich ist stets das PDF.{' '}
+            Öffnet das Original auf karate.de im Browser (Internet nötig). Maßgeblich ist stets das PDF.{' '}
             <ExternalLink href={officialPdf.downloadsUrl}>Alle DKV-Downloads</ExternalLink>
           </p>
         </div>
