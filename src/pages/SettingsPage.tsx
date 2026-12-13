@@ -103,7 +103,9 @@ export function SettingsPage({ update, theme }: { update: AppUpdate; theme: Them
           </p>
           {status === 'available' ? (
             <>
-              <p className="bodytext">Neue Version verfügbar.</p>
+              <p className="bodytext">
+                Neue Version verfügbar – wird beim nächsten Öffnen automatisch installiert.
+              </p>
               <button type="button" className="btn" onClick={applyUpdate}>
                 Update installieren
               </button>
